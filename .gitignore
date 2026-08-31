@@ -2,4 +2,6 @@ out/
 last-run.json
 decided.json
 misses.jsonl
-nanobuild/attempts/
+nano.mjs
+genome/nanobuild.mjs
+nanobuild/
