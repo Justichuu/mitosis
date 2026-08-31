@@ -1,0 +1,25 @@
+{
+  "name": "mitosis",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Builders that reproduce, and the rules that stop them being cancer.",
+  "license": "MIT",
+  "author": "Justichuu",
+  "homepage": "https://chuumind.com",
+  "type": "module",
+  "scripts": {
+    "test": "node prove.mjs",
+    "prove": "node prove.mjs",
+    "colony": "node colony.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Justichuu/mitosis.git"
+  },
+  "keywords": [
+    "colony",
+    "local-first",
+    "happyware",
+    "chuumind"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "covers etsy for": {
+    "gene": "covers",
+    "arg": {},
+    "intent": "build the cover images",
+    "set": {
+      "covers.size": "etsy"
+    }
+  },
+  "do gumroad pics the": {
+    "gene": "covers",
+    "arg": {},
+    "intent": "build the cover images",
+    "set": {}
+  }
+}

@@ -1,0 +1,5 @@
+out/
+last-run.json
+decided.json
+misses.jsonl
+nanobuild/attempts/
