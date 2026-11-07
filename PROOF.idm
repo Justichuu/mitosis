@@ -1,0 +1,12 @@
+note Mitosis proof: exponential cell doubling 2^4 and diploid chromosome conservation
+value base_two is 2
+step gen_4 is base_two power 4
+step s_phase is 2 times diploid_n
+step daughter_1 is s_phase over 2
+step daughter_2 is s_phase over 2
+step daughters_sum is daughter_1 plus daughter_2
+claim gen_4 same as 16
+claim daughter_1 same as diploid_n
+claim daughters_sum same as s_phase
+ask gen_4
+note [W] Mitosis proves 4 generations of binary division yield 16 cells and S-phase doubling 2 times diploid_n splits into 2 equal diploid daughters, with 3 claims settled true and 0 failed.
