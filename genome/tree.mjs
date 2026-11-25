@@ -71,9 +71,14 @@ export const genome = {
       return { ok: !open.length, detail: open.length ? `${open.length} of ${dna.arg.jobs.length} jobs open` : 'every job answered' };
     },
     split(dna) {
+      // Tree squared: the branches for each open job, then a child tree, the next generation with a mutated seed. It
+      // runs after the branches (cell.mjs lives daughters in turn), so its draws read the faces they just recorded.
+      // The telomere ends the generations; the census caps the cells.
       const { jobs, family, roots = 3, seed = 1 } = dna.arg;
-      return jobs.filter((j) => !answered(j)).flatMap((job) => Array.from({ length: roots }, (_, i) => (
-        { gene: 'branch', arg: { family, job, jobs, seed: seed * 1000 + i } })));
+      const open = jobs.filter((j) => !answered(j));
+      return [...open.flatMap((job) => Array.from({ length: roots }, (_, i) => (
+        { gene: 'branch', arg: { family, job, seed: seed * 1000 + i } }))),
+      ...(open.length ? [{ gene: 'tree', arg: { ...dna.arg, seed: seed + 1 } }] : [])];
     },
   },
   branch: {
@@ -92,12 +97,6 @@ export const genome = {
         : `${job.name}: no reply (${got.problem}); settle: ask again when ${got.arm || 'an arm'} answers`;
       door(['carry', family, got.arm || 'no arm', face, witness]);
       return { arm: got.arm, face };
-    },
-    split(dna) {
-      // Reached only when this branch was verified: its lineage takes the jobs still open, each seed a mutation of its own.
-      const { family, jobs, seed } = dna.arg;
-      return jobs.filter((j) => !answered(j)).map((job, k) => (
-        { gene: 'branch', arg: { family, job, jobs, seed: seed * 7 + k + 1 } }));
     },
   },
 };
