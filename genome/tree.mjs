@@ -12,8 +12,9 @@
  *            once, writes its own answer file (contact inhibition: no two lineages share a file), and faces it by
  *            the job's own check. The face goes into Shiva's record, so every later draw leans toward arms that
  *            passed: the tree improves itself by what it records, never by what a bot says about itself.
- *            Only a verified branch divides: its daughters, seeds mutated from its own, take the jobs still open.
- *            A failed branch arrests and has no children.
+ *            A branch is a worker, and workers never divide (cell.mjs); a failed one arrests.
+ *   tree^2   each tree also lays a child tree, the next generation, seeded one on: it draws from the record its
+ *            parent's branches just wrote. Generations end at the telomere.
  *
  * A job: { name, prompt, and one hand-written check: equals | contains | cmd }. A job with no check is refused:
  * "A model may propose a split. A model may never author a check." (README)
