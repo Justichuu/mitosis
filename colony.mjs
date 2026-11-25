@@ -88,7 +88,9 @@ const took = ((Date.now() - before) / 1000).toFixed(1);
 
 console.log('');
 for (const c of walk(record)) {
-  const name = `${'  '.repeat(c.depth)}${c.gene}${c.arg && Object.keys(c.arg).length ? ` ${Object.values(c.arg).join('/')}` : ''}`;
+  // Plain values only: an arg that holds objects (the tree's jobs) printed as [object Object].
+  const plainArg = c.arg ? Object.values(c.arg).map((v) => (v && typeof v === 'object' ? v.name : v)).filter((v) => v != null) : [];
+  const name = `${'  '.repeat(c.depth)}${c.gene}${plainArg.length ? ` ${plainArg.join('/')}` : ''}`;
   console.log(`  [${MARK[c.fate] ?? c.fate}] ${name.padEnd(34)} ${c.detail ?? ''}`);
 }
 
