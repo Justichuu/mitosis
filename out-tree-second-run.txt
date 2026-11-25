@@ -1,0 +1,18 @@
+﻿
+  [grew ] tree tree known answers/3/1        every job answered
+  [built]   branch tree known answers/arithmetic/1000 wanted 7647; said 7647
+  [STOP ]   branch tree known answers/arithmetic/1001 wanted 7647; said 
+  [built]   branch tree known answers/arithmetic/1002 wanted 7647; said 7647
+  [built]   branch tree known answers/two-turns-in-one/1000 wanted 400; said 400
+  [STOP ]   branch tree known answers/two-turns-in-one/1001 wanted 400; said 
+  [built]   branch tree known answers/two-turns-in-one/1002 wanted 400; said 400
+  [have ]   tree tree known answers/3/2      every job answered
+
+  8 cells, 232.4s
+  4 built, 1 already there, 0 asleep
+  fuel: none eaten -- everything ran on decisions already stored
+
+  Broken (2):
+
+    branch {"family":"tree known answers","job":{"name":"arithmetic","prompt":"What is 1093 * 7 - 4? Answer with the number only.","equals":"7647"},"seed":1001} — arrested: wanted 7647; said 
+    branch {"family":"tree known answers","job":{"name":"two-turns-in-one","prompt":"What is 17 times 23, plus 9? Answer with the number only.","equals":"400"},"seed":1001} — arrested: wanted 400; said 
