@@ -17,7 +17,6 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BAD, colony, live, metabolism, seed, walk } from './cell.mjs';
-import { genome } from './genome/covers.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const STORE = resolve(here, 'decided.json');
@@ -26,6 +25,11 @@ const load = () => (existsSync(STORE) ? JSON.parse(readFileSync(STORE, 'utf8')) 
 const save = (d) => writeFileSync(STORE, `${JSON.stringify(d, null, 2)}\n`);
 
 const args = process.argv.slice(2);
+// Which genome, and the root's arg from a JSON file: covers with no arg unless named (25 Nov 2026: the tree genome).
+const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
+const GENOME = flag('--genome') || 'covers';
+const { genome } = await import(`./genome/${GENOME}.mjs`);
+const ARG = flag('--arg') ? JSON.parse(readFileSync(flag('--arg'), 'utf8')) : {};
 const decided = load();
 
 // Fuel eaten by THIS run: decisions the person made just now. Answers already
@@ -79,7 +83,7 @@ const before = Date.now();
 const strain = Object.fromEntries(
   Object.entries(decided).map(([k, v]) => [k, typeof v === 'object' && v !== null ? v.value : v]),
 );
-const record = await live(seed('covers', {}, 4, strain), genome, col);
+const record = await live(seed(GENOME, ARG, 4, strain), genome, col);
 const took = ((Date.now() - before) / 1000).toFixed(1);
 
 console.log('');
