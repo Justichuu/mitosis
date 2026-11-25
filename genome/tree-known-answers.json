@@ -1,0 +1,10 @@
+{
+  "family": "tree known answers",
+  "roots": 3,
+  "seed": 1,
+  "jobs": [
+    {"name": "pineapple", "prompt": "Reply with exactly the word pineapple and nothing else.", "equals": "pineapple"},
+    {"name": "arithmetic", "prompt": "What is 1093 * 7 - 4? Answer with the number only.", "equals": "7647"},
+    {"name": "two-turns-in-one", "prompt": "What is 17 times 23, plus 9? Answer with the number only.", "equals": "400"}
+  ]
+}
