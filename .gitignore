@@ -5,3 +5,5 @@ misses.jsonl
 nano.mjs
 genome/nanobuild.mjs
 nanobuild/
+__pycache__/
+*.pyc
