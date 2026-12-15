@@ -35,7 +35,7 @@
  * drift toward judges that pass -- which is precisely how a cell becomes a
  * tumour: not by trying to, but by losing the part that says no.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { colony, live, metabolism, seed, walk } from './cell.mjs';
@@ -44,6 +44,7 @@ import { genome, QUESTIONS } from './genome/covers.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const STORE = resolve(here, 'decided.json');
 const LEARNED = resolve(here, 'phrases.json');
+const MISSES = resolve(here, 'misses.jsonl');
 
 /**
  * The phrase book. Each entry says: if these words are present and those are
@@ -152,7 +153,7 @@ function has(said, trigger) {
  * Rung zero: the unilanguage, spoken directly.
  *
  *   covers
- *   covers size=etsy
+ *   covers covers.size=etsy
  *
  * One canonical language that every other language translates INTO, rather than
  * a machine that tries to keep up with every language there is. It is small,
@@ -229,7 +230,7 @@ const explain = argv.includes('--explain');
 // free from then on. This is how the book fits one person instead of everyone.
 const meansAt = argv.indexOf('--means');
 const means = meansAt >= 0 ? argv[meansAt + 1] : null;
-const said = argv.filter((a, i) => !a.startsWith('--') && i !== meansAt + 1).join(' ');
+const said = argv.filter((a, i) => !a.startsWith('--') && (meansAt < 0 || i !== meansAt + 1)).join(' ');
 
 if (!said) {
   console.log('\n  say something:  node speak.mjs "make the cover images for etsy"\n');
@@ -280,7 +281,7 @@ if (!got) {
   //                                         confidently pretend instead.
   //
   // So every miss is logged. That log is the most valuable file here: it is a
-  // demand signal, in his own words, for what the colony should learn to do.
+  // demand signal, in the person's own words, for what the colony should learn to do.
   appendFileSync(MISSES, `${JSON.stringify({ at: new Date().toISOString(), said })}\n`);
 
   console.log(`\n  I do not understand "${said}".\n`);

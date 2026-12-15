@@ -6,7 +6,7 @@ Builders that reproduce, and the rules that stop them being cancer.
     node speak.mjs "make the covers"     tell it in a sentence
     node prove.mjs                       check the bounds still hold
 
-Cover images write to `out/` next to this tree, because of one decision
+Cover images write to `out/` inside this folder, because of one decision
 you made. That is the whole pitch.
 
 ---
@@ -74,7 +74,7 @@ Three things follow, and all three are enforced rather than recommended:
   and that is how software eats a life.
 - **Answers are inherited.** A decision joins the `strain` and every descendant
   carries it. Spent fuel is stored, not burned.
-- **Answers decay.** Each has a half-life. Past it, the colony keeps using the
+- **Answers can decay.** A question may declare a half-life. Past it, the colony keeps using the
   old answer and quietly offers it for confirmation — never blocking, because
   confirming is cheaper than deciding and neither is free.
 
@@ -101,10 +101,10 @@ A check is in exactly that position, and pays exactly that price:
   most commonly broken part is not a coincidence; it is what gets attacked first.
 - **So it stays small**, because it cannot self-heal.
 - **And it ratchets one way only.** A check may be tightened freely. Loosening
-  one costs a human decision and is recorded — otherwise every locally
+  one is left to code review; the engine does not track it. Otherwise every locally
   reasonable relaxation compounds into a suite that passes everything.
 
-Corollary, wired into `speak.mjs`:
+Rule, written in a comment in `speak.mjs` and enforced for jobs in `genome/tree.mjs`:
 
 > **A model may propose a `split`. A model may never author a `check`.**
 
@@ -122,9 +122,9 @@ sentence lands cheaply forever after:
 
 | rung | handles | cost | built |
 |---|---|---|---|
-| 0 · unilanguage | `covers size=etsy` | free | yes |
+| 0 · unilanguage | `covers covers.size=etsy` | free | yes |
 | 1 · learned phrase | anything said before | free | yes |
-| 2 · stem | pic / pics / picture | free | yes |
+| 2 · stem | cover / covers, pic / pics | free | yes |
 | 3 · edit distance | coevrs, guumroad | free | yes |
 | 4 · static word vectors | artwork ≈ images | free, offline table | no |
 | 5 · ask you | a new phrasing | 1 fuel, kept | yes, `--means` |
@@ -154,9 +154,14 @@ what the colony should learn to do next. Because a miss is one of two things:
     prove.mjs          thirteen adversaries. exits non-zero if a bound gives
     genome/covers.mjs  one real genome: the ChuuMind cover images
     render_card.py     one protein. draws a card, refuses to draw nothing
-    decided.json       fuel already eaten. delete it and it gets hungry
+    energy.mjs         estimates the fuel a run costs
+    press.mjs          one-key wrapper
+    genome/tree.mjs    genome that runs an external chuuwork job
+    PROOF.idm          division identities checked by LeadKit
+    tests/             test_leadkit_proof.py runs PROOF.idm
+    decided.json       made when you answer. fuel already eaten. delete it and it gets hungry
     phrases.json       what it has learned to understand
-    misses.jsonl       what it could not
+    misses.jsonl       made when it misses. what it could not
 
 ## What this does not do
 
@@ -175,7 +180,7 @@ Known identities, independent of this engine, re-derived as true:
 - `exp(1) < 3`
 - `1+2+4+8+16 = 31`
 
-Nothing else is claimed as settled math here.
+Three more division identities, checked by LeadKit, are in `PROOF.idm` (run by `tests/test_leadkit_proof.py`).
 
 And nothing bounds a **lying check**. A gene whose check always returns ok does
 no work and reports quiescent forever. It consumes nothing, so it is harmless to

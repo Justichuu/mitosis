@@ -9,16 +9,15 @@ Not checked says what was not, and the one thing that would settle it.
 
 ## [Unreleased]
 
-### Added
+### Fixed
+
+- 2026-12-14 [R] `speak.mjs`: a sentence given with no `--means` flag is no longer dropped (its first word was skipped when the flag was absent). Not run: no shell was available.
+- 2026-12-14 [R] `speak.mjs`: the miss log works again (`appendFileSync` and the `misses.jsonl` path were missing, so an unknown sentence threw).
 
 ### Changed
 
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
+- 2026-12-14 [R] README: corrected the output folder, the answer half-life, the check-loosening line, the rule wording, the `covers covers.size=etsy` example, the stemming example, the file list and the settled-math line, each against the source.
 
 ### Not checked
+
+- 2026-12-14 [W] No tests, commands or links were run in this pass. `node prove.mjs` and the commands in the README still need a run.
