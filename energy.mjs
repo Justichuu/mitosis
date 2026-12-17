@@ -22,7 +22,7 @@
  *             building, and it is the one nobody writes down.
  */
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OUT } from './genome/covers.mjs';
@@ -40,7 +40,7 @@ const said = process.argv.slice(2).join(' ') || 'make the covers';
 
 const t0 = Date.now();
 try {
-  execFileSync('node', [resolve(here, 'colony.mjs')], { stdio: 'pipe', timeout: 600000 });
+  execFileSync(process.execPath, [resolve(here, 'colony.mjs')], { stdio: 'pipe', timeout: 600000 });
 } catch { /* the colony reports its own failures; this file only times it */ }
 const seconds = (Date.now() - t0) / 1000;
 
@@ -48,7 +48,8 @@ const seconds = (Date.now() - t0) / 1000;
 // tonight -- the decision had quietly narrowed to one shelf and the accounting
 // went on claiming both. A figure you did not go and look at is a guess wearing
 // a decimal point.
-const CARDS = readdirSync(OUT).filter((f) => f.endsWith('.png')).length;
+// No out/ yet (the colony slept on a question) means no cards, not a crash.
+const CARDS = existsSync(OUT) ? readdirSync(OUT).filter((f) => f.endsWith('.png')).length : 0;
 
 const fingers = said.length * J_PER_KEYSTROKE;
 const harvested = fingers * HARVEST;

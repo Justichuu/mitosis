@@ -153,7 +153,8 @@ what the colony should learn to do next. Because a miss is one of two things:
     speak.mjs          sentence -> DNA, the ladder, the miss log
     prove.mjs          thirteen adversaries. exits non-zero if a bound gives
     genome/covers.mjs  one real genome: the ChuuMind cover images
-    render_card.py     one protein. draws a card, refuses to draw nothing
+    render_card.py     one protein. draws a card, refuses to draw nothing.
+                       needs Python with PySide6; set PYTHON if it is not `python`
     energy.mjs         estimates the fuel a run costs
     press.mjs          one-key wrapper
     genome/tree.mjs    genome that runs an external chuuwork job

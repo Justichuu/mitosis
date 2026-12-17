@@ -179,7 +179,7 @@ export const genome = {
       mkdirSync(dirname(out), { recursive: true });
 
       execFileSync(
-        'python',
+        process.env.PYTHON || 'python',
         [
           RENDER,
           '--out', out,
